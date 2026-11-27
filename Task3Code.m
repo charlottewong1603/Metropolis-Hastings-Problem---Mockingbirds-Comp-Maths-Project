@@ -10,7 +10,7 @@ BurnIn = 50000;
 %temperatures
 Samples = 1000000;
 %constant a chosen for new energy equation / adapt if it is necessary 
-a_values = [ 1.5, 2, 2.5];
+a_values = [1.25, 1.5, 1.75, 2];
 
 %% M-H ALGORITHM
 %function to perform a single pass of the algorithm
@@ -81,21 +81,22 @@ semilogx(Temperatures,AvgAbsMags(1,:),'LineWidth',2,'Color','r')
 hold on
 semilogx(Temperatures,AvgAbsMags(2,:),'LineWidth',2,'Color','g')
 semilogx(Temperatures,AvgAbsMags(3,:),'LineWidth',2,'Color','b')
+semilogx(Temperatures,AvgAbsMags(4,:),'LineWidth',2,'Color','k')
 xlabel("Temperature")
 ylabel("Mean Absolute Magnetisation")
 title("Estimate for $|\mu|$ as temperature varies", 'Interpreter','Latex')
 fontsize(15,"points"); grid on
-legend('$a=1.5$','$a=2$','$a=2.5$','Interpreter','Latex')
+legend('$a=1.25$', '$a=1.5$','$a=1.75$','$a=2$','Interpreter','Latex')
 
 figure;
 semilogx(Temperatures,AvgAbsMags(1,:),'LineWidth',2,'Color','r')
 hold on
 semilogx(Temperatures,AvgAbsMags(2,:),'LineWidth',2,'Color','g')
 semilogx(Temperatures,AvgAbsMags(3,:),'LineWidth',2,'Color','b')
-
-xlim([0.25 30]);
+semilogx(Temperatures,AvgAbsMags(4,:),'LineWidth',2,'Color','k')
+xlim([0.25 30]);x
 xlabel("Temperature")
 ylabel("Mean Absolute Magnetisation")
 title("Estimate for $|\mu|$ as temperature varies", 'Interpreter','Latex')
 fontsize(15,"points"); grid on
-legend('$a=1.5$','$a=2$','$a=2.5$','Interpreter','Latex')
+legend('$a=1.25$', '$a=1.5$','$a=1.75$','$a=2$', 'Interpreter','Latex')
