@@ -1,6 +1,6 @@
 %% PARAMETERS
 %set values of temperature to look at
-Temperatures = logspace(-1,3,30);
+Temperatures = logspace(-1,3,50);
 %set length of spin sequence
 SpinSeqLength = 100;
 %set burn-in number
@@ -94,7 +94,7 @@ hold on
 semilogx(Temperatures,AvgAbsMags(2,:),'LineWidth',2,'Color','g')
 semilogx(Temperatures,AvgAbsMags(3,:),'LineWidth',2,'Color','b')
 semilogx(Temperatures,AvgAbsMags(4,:),'LineWidth',2,'Color','k')
-xlim([0.25 30]);x
+xlim([0.25 30]);
 xlabel("Temperature")
 ylabel("Mean Absolute Magnetisation")
 title("Estimate for $|\mu|$ as temperature varies", 'Interpreter','Latex')
