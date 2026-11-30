@@ -1,8 +1,8 @@
 %% PARAMETERS
 %set values of temperature to look at
-Temperatures = logspace(-1,2,31);
+Temperatures = logspace(-1,2,16);
 %set length of spin sequence
-SpinSeqLength = 50;
+SpinSeqLength = 500;
 %set burn-in number
 BurnIn = 5000;
 %set number of samples to take (after burn-in)
