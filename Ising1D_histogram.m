@@ -2,7 +2,7 @@
 %set some values of the temperature parameter to produce histograms from
 Temperatures = [1,10,1000];
 %set length of spin sequence
-SpinSeqLength = 50;
+SpinSeqLength = 200;
 %set burn-in number
 BurnIn = 5000;
 %set number of samples to take (after burn-in)
@@ -50,8 +50,8 @@ for k = 1:length(Temperatures)
 end
 
 %% PLOTTING
-%bin edges (ensures 1 bin for 1 possible value of magnetisation)
-edges = linspace(-1-1/SpinSeqLength,1+1/SpinSeqLength,SpinSeqLength+2);
+%bin edges (ensures 1 bin for 3 possible value of magnetisation when N=200)
+edges = linspace(-1-1/SpinSeqLength,1+1/SpinSeqLength,68);
 %make histograms
 figure;
 for k = 1:length(Temperatures)
@@ -59,7 +59,8 @@ for k = 1:length(Temperatures)
     histogram(Magnetisations(k,:),edges)
     xlabel("Magnetisation")
     ylabel("Frequency")
-    ylim([0,120000])
+    ylim([0,175000])
+    xlim([-0.8,0.8])
     title("T = " + Temperatures(k))
     fontsize(20,"points")
 end
