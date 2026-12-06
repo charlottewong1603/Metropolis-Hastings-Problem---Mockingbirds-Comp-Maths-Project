@@ -55,16 +55,16 @@ figure(1)
 % Full Markov chain
 %subplot(2, 1, 1)
 ax = gca;
-ax.FontSize = 24;
+ax.FontSize = 40;
 hold on
-plot(markov_chain(1,:), markov_chain(2,:), "LineWidth", 0.25);
-plot(running_average, 'Color','Black', "LineWidth",1.25)
-xlim([0,1000])
-xline(burn_in, "r", "LineWidth",2)
-xlabel("Index of State")
-ylabel("Value of State")
-legend("Trace of Values", "Cumulative Average", "Burn-in", Location="northeast")
-title("Trace of the First 2000 State Values")
+plot(markov_chain(1,:), markov_chain(2,:), "LineWidth", 1);
+plot(running_average, 'Color','Black', "LineWidth",2.5)
+xlim([0,700])
+xline(burn_in, "r", "LineWidth",4)
+xlabel("Index of State", "FontSize", 40)
+ylabel("Value of State", "FontSize",40)
+legend("Trace of Values", "Cumulative Average", "Burn-in", "FontSize", 40, Location="best")
+title("Trace of the First 700 State Values", "FontSize",42)
 hold off
 
 % Trace with burn-in removed
@@ -91,7 +91,7 @@ sample_indices = markov_chain(1,burn_in+1:end);
 histogram(samples,50,'Normalization','pdf');
 hold on
 ax = gca;
-ax.FontSize = 18;
+ax.FontSize = 40;
 % Generate evenly spaced values over [0,1] to plot a smooth target density
 x_values = linspace(0,1,10000);
 
@@ -100,14 +100,14 @@ normalising_constant = integral(f,0,1);
 normalised_density = f(x_values) / normalising_constant;
 
 % Plot normalised target density
-plot(x_values, normalised_density, "LineWidth",2)
+plot(x_values, normalised_density, "LineWidth",3)
 
 % Format graph
 xlim([0, 1])
 ylim([0, 2.5])
-xlabel("State Value", "FontSize", 18)
-ylabel("Probability Density","FontSize", 18)
-title("Sample Histogram Compared With Normalised Target Density","FontSize", 18)
-legend('Sample Histogram', 'Normalised Target Density',"FontSize", 18)
+xlabel("State Value", "FontSize", 40)
+ylabel("Probability Density","FontSize", 40)
+title({'Sample Histogram Compared With', 'Normalised Target Density'}, 'FontSize', 40)
+legend('Sample Histogram', 'Normalised Target Density',"FontSize", 40, Location = "best")
 hold off
 
